@@ -1,0 +1,106 @@
+.workflow-demo {
+  width: min(100%, 760px);
+  margin: 30px 0 0;
+  color: var(--story-ink);
+}
+.workflow-demo__intro {
+  max-width: 680px;
+  color: var(--story-muted);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.workflow-demo__steps {
+  display: grid;
+  gap: 14px;
+  margin: 26px 0 0;
+}
+.workflow-demo__step {
+  min-width: 0;
+  border: 1px solid var(--story-line);
+  background: color-mix(in srgb, var(--story-ink) 4%, transparent);
+}
+.workflow-demo__step summary {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 58px;
+  padding: 15px 18px;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.workflow-demo__step summary::marker {
+  color: var(--lime);
+}
+.workflow-demo__step[open] summary {
+  border-bottom: 1px solid var(--story-line);
+}
+.workflow-demo__step-body {
+  min-width: 0;
+  padding: 18px;
+}
+.workflow-demo__step-body p {
+  margin: 0 0 14px;
+  color: var(--story-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.workflow-demo__step-body p:last-child {
+  margin-bottom: 0;
+}
+.workflow-demo__label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--story-muted);
+  font: .8125rem/1.5 monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.workflow-demo__code {
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 15px;
+  overflow-x: auto;
+  border: 1px solid var(--story-line);
+  background: color-mix(in srgb, var(--story-bg) 82%, #000);
+  color: var(--story-ink);
+  font: .9375rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.workflow-demo__result {
+  max-width: 100%;
+  padding: 15px;
+  border-left: 3px solid var(--lime);
+  background: color-mix(in srgb, var(--story-ink) 6%, transparent);
+  color: var(--story-ink);
+  font: .9375rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workflow-demo__source {
+  margin-top: 18px !important;
+  font-size: .9375rem !important;
+}
+.workflow-demo__source a {
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .workflow-demo {
+    margin-top: 22px;
+  }
+  .workflow-demo__step summary {
+    padding: 14px;
+    font-size: 1.0625rem;
+  }
+  .workflow-demo__step-body {
+    padding: 14px;
+  }
+  .workflow-demo__code,
+  .workflow-demo__result {
+    padding: 12px;
+    font-size: .875rem;
+  }
+}
