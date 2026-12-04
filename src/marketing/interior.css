@@ -76,8 +76,7 @@ html:has(.interior-story) { scroll-padding-top:118px; }
 .interior-story .site-footer { width:100%; padding:64px var(--gutter) 26px; }
 .interior-story .footer-top { display:flex; justify-content:space-between; padding-bottom:45px; }
 .interior-story .footer-nav { margin-top:0; grid-template-columns:1fr 1fr; gap:12px 65px; }
-.interior-story .footer-wordmark { font-size:clamp(70px,13.25vw,205px); white-space:nowrap; }
-.interior-story .footer-wordmark span { display:inline; }
+
 .interior-story .footer-bottom { display:flex; justify-content:space-between; }
 .interior-story .footer-bottom span { display:inline; }
 @media(max-width:1050px) and (min-width:761px) {
@@ -96,7 +95,7 @@ html:has(.interior-story) { scroll-padding-top:118px; }
   .interior-story .site-footer { width:100%; padding-top:46px; }
   .interior-story .footer-top { display:block; }
   .interior-story .footer-nav { margin-top:30px; gap:14px 30px; }
-  .interior-story .footer-wordmark { font-size:14vw; }
+
   .interior-story .footer-bottom,.interior-story .footer-bottom span { display:block; }
 }
 @media(prefers-reduced-motion:reduce) {

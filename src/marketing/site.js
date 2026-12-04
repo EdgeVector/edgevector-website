@@ -40,7 +40,7 @@ export function initSiteMenu() {
       priorInert?.forEach(([element, value]) => { element.inert = value; });
       priorInert = null;
       if (restoreFocus && !focusVisible(returnFocus) && !focusVisible(toggle)) {
-        focusVisible(document.querySelector('.desktop-nav a[aria-current="page"], .site-brand'));
+        focusVisible(document.querySelector('.desktop-nav a[aria-current="page"], .home-link'));
       }
       returnFocus = null;
     }
