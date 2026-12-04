@@ -1,4 +1,12 @@
-/* One persistent material; the story changes around it. */
+/* One chrome material, with a different studio-light palette for each page. */
+.metal-stage { --metal-light-a:#e32ba6; --metal-light-b:#29b89e; --metal-tilt-x:.75; --metal-tilt-y:-.18; --metal-tilt-z:-.4; }
+.page-purpose .metal-stage { --metal-light-a:#2fc7ad; --metal-light-b:#98cde8; --metal-tilt-x:.45; --metal-tilt-y:-.25; --metal-tilt-z:.1; }
+.page-projects .metal-stage { --metal-light-a:#687eea; --metal-light-b:#b58bf0; --metal-tilt-x:.65; --metal-tilt-y:.25; --metal-tilt-z:-.65; }
+.page-involved .metal-stage { --metal-light-a:#e77578; --metal-light-b:#e8b96b; --metal-tilt-x:.4; --metal-tilt-y:-.5; --metal-tilt-z:.2; }
+.metal-fallback .metal-reflection-a { stop-color:var(--metal-light-a); }
+.metal-fallback .metal-reflection-b { stop-color:var(--metal-light-b); }
+.metal-fallback .metal-accent-a { fill:var(--metal-light-a); }
+.metal-fallback .metal-accent-b { stroke:var(--metal-light-b); }
 html:has(.metal-story) { scrollbar-gutter: stable; scroll-padding-top: 118px; }
 .metal-story { --story-bg:#f1f2ef; --story-ink:#181b19; --story-muted:#586253; --story-line:#181b1930; margin:0; background:var(--story-bg); color:var(--story-ink); }
 .metal-story[data-metal-theme=dark] { --story-bg:#181b19; --story-ink:#f1f2ef; --story-muted:#bdc7ba; --story-line:#f1f2ef38; }

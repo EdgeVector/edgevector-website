@@ -10,6 +10,14 @@
   const sections = Array.from(document.querySelectorAll('[data-metal-shape]')).filter(el => el !== stage && el !== canvas);
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['knot', 'ring', 'orbit', 'weave', 'bloom'];
+  // The page's reflected lights also color its SVG fallback.
+  const appearance = getComputedStyle(stage);
+  const light = property => {
+    const hex = appearance.getPropertyValue(property).trim().slice(1);
+    return [0, 2, 4].map(start => parseInt(hex.slice(start, start + 2), 16) / 255);
+  };
+  const lightA = light('--metal-light-a'), lightB = light('--metal-light-b');
+  const tilt = ['x', 'y', 'z'].map(axis => parseFloat(appearance.getPropertyValue(`--metal-tilt-${axis}`)));
   const weights = new Float64Array([1,0,0,0,0]);
   const pointer = new Float64Array(2), pointerTarget = new Float64Array(2);
   let enabled = typeof window.evfMotionEnabled === 'boolean' ? window.evfMotionEnabled : !preference.matches;
@@ -161,6 +169,8 @@
       varying vec3 vNormal;
       uniform vec2 uPointer;
       uniform float uCameraDistance;
+      uniform vec3 uLightA;
+      uniform vec3 uLightB;
       vec3 studio(vec3 r) {
         float h = r.y;
         vec3 silver = vec3(0.54, 0.59, 0.57);
@@ -171,10 +181,10 @@
         silver = mix(silver, vec3(0.19, 0.22, 0.25), upperBand * 0.82);
         float whitePanel = pow(max(dot(r, normalize(vec3(-0.6 + uPointer.x * 0.22, 0.55, 1.1))), 0.0), 20.0);
         silver += vec3(0.58, 0.58, 0.54) * whitePanel;
-        float pinkPanel = pow(max(dot(r, normalize(vec3(-1.1, -0.22 + uPointer.y * 0.13, 0.4))), 0.0), 13.0);
-        float tealPanel = pow(max(dot(r, normalize(vec3(1.0, -0.3, 0.8))), 0.0), 16.0);
-        silver = mix(silver, vec3(0.89, 0.17, 0.65), pinkPanel * 0.70);
-        silver = mix(silver, vec3(0.16, 0.72, 0.62), tealPanel * 0.68);
+        float accentPanelA = pow(max(dot(r, normalize(vec3(-1.1, -0.22 + uPointer.y * 0.13, 0.4))), 0.0), 13.0);
+        float accentPanelB = pow(max(dot(r, normalize(vec3(1.0, -0.3, 0.8))), 0.0), 16.0);
+        silver = mix(silver, uLightA, accentPanelA * 0.70);
+        silver = mix(silver, uLightB, accentPanelB * 0.68);
         float strip = pow(max(dot(r, normalize(vec3(0.5, 0.05, -1.0))), 0.0), 70.0);
         return silver + vec3(0.55) * strip;
       }
@@ -203,6 +213,8 @@
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program); gl.deleteShader(vs); gl.deleteShader(fs);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Renderer unavailable');
     gl.useProgram(program); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clearColor(0,0,0,0);
+    gl.uniform3fv(gl.getUniformLocation(program, 'uLightA'), lightA);
+    gl.uniform3fv(gl.getUniformLocation(program, 'uLightB'), lightB);
     const segments = 192, sides = 24, vertexCount = (segments + 1) * (sides + 1), sampleCount = (segments + 1) * 3;
     const positions = new Float32Array(vertexCount * 3), normals = new Float32Array(vertexCount * 3);
     const indices = new Uint16Array(segments * sides * 6);
@@ -264,8 +276,8 @@
       },
       draw(){
         updateGeometry();
-        rotation(ry,1,-0.18+Math.sin(time*0.17)*0.28+pointer[0]*0.24);
-        rotation(rx,0,0.75+Math.cos(time*0.13)*0.1+pointer[1]*0.2);rotation(rz,2,-0.4+time*0.075);
+        rotation(ry,1,tilt[1]+Math.sin(time*0.17)*0.28+pointer[0]*0.24);
+        rotation(rx,0,tilt[0]+Math.cos(time*0.13)*0.1+pointer[1]*0.2);rotation(rz,2,tilt[2]+time*0.075);
         multiply(temp1,rx,rz);multiply(model,ry,temp1);multiply(temp2,view,model);multiply(mvp,projection,temp2);
         gl.uniformMatrix4fv(modelLocation,false,model);gl.uniformMatrix4fv(mvpLocation,false,mvp);gl.uniform2f(pointerLocation,pointer[0],pointer[1]);gl.uniform1f(cameraLocation,cameraDistance);
         gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
