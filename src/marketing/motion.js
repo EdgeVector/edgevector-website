@@ -3,7 +3,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const thumbnail = params.has('thumb');
   const motionStyle = document.createElement('style');
-  motionStyle.textContent = 'html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important} :focus-visible{outline:3px solid currentColor;outline-offset:6px}';
+  motionStyle.textContent = 'html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}';
   document.head.append(motionStyle);
   function setMotion(enabled, fromParent = false) {
     const next = Boolean(enabled) && !thumbnail;

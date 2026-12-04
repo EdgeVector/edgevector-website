@@ -19,6 +19,7 @@ html:has(.metal-story) { scrollbar-gutter: stable; scroll-padding-top: 118px; }
 .metal-story .mobile-menu { background:var(--story-bg); color:var(--story-ink); overflow-y:auto; overscroll-behavior:contain; gap:35px; }
 .metal-story .mobile-menu>* { flex-shrink:0; }
 .metal-story main { position:relative; z-index:2; pointer-events:none; }
+.metal-story main:focus { outline:none; }
 .story-section { width:56%; min-height:calc(100svh - 88px); padding:85px 6vw 85px var(--gutter); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; border-bottom:1px solid var(--story-line); scroll-margin-top:0; pointer-events:auto; }
 .story-section>* { max-width:100%; }
 .story-section:last-child { border-bottom:0; }
@@ -119,7 +120,6 @@ html:has(.metal-story) { scrollbar-gutter: stable; scroll-padding-top: 118px; }
 
 /* The sculpture remains visible through the end of the story. */
 .metal-story .site-footer { width:56%; z-index:2; background:none; color:var(--story-ink); padding-right:6vw; border-top:1px solid var(--story-line); }
-.page-index .site-footer { border-top:0; }
 .metal-story .footer-top { display:block; padding-bottom:35px; }
 .metal-story .footer-nav { margin-top:30px; gap:13px 25px; }
 .metal-story .footer-intent,.metal-story .footer-bottom { color:var(--story-muted); }
