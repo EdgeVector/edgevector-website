@@ -53,7 +53,6 @@ jobs:
       contents: read
     env:
       BRAIN_SOURCE_SHA: f858a42f374e58925324f9f0dd7c82dda595dd94
-      DEMO_ROOT: ${{ runner.temp }}/ev-brain-workflow
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -64,9 +63,11 @@ jobs:
           start: "false"
       - name: Prepare owned recording directory and exact Brain source
         run: |
-          mkdir -m 700 "$DEMO_ROOT"
-          git clone --quiet https://github.com/EdgeVector/brain.git "$DEMO_ROOT/brain"
-          git -C "$DEMO_ROOT/brain" checkout --quiet --detach "$BRAIN_SOURCE_SHA"
+          recording_root="$RUNNER_TEMP/ev-brain-workflow"
+          mkdir -m 700 "$recording_root"
+          echo "DEMO_ROOT=$recording_root" >> "$GITHUB_ENV"
+          git clone --quiet https://github.com/EdgeVector/brain.git "$recording_root/brain"
+          git -C "$recording_root/brain" checkout --quiet --detach "$BRAIN_SOURCE_SHA"
       - name: Start an isolated development node
         working-directory: ${{ env.DEMO_ROOT }}
         run: lastdb dev up --json
