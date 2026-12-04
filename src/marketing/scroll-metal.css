@@ -119,6 +119,7 @@ html:has(.metal-story) { scrollbar-gutter: stable; scroll-padding-top: 118px; }
 
 /* The sculpture remains visible through the end of the story. */
 .metal-story .site-footer { width:56%; z-index:2; background:none; color:var(--story-ink); padding-right:6vw; border-top:1px solid var(--story-line); }
+.page-index .site-footer { border-top:0; }
 .metal-story .footer-top { display:block; padding-bottom:35px; }
 .metal-story .footer-nav { margin-top:30px; gap:13px 25px; }
 .metal-story .footer-intent,.metal-story .footer-bottom { color:var(--story-muted); }
