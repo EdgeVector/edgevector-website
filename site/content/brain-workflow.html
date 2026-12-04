@@ -1,19 +1,12 @@
-<section class="story-section" data-metal-theme="dark" aria-labelledby="brain-workflow-title">
-  <div class="story-heading-group">
-    <p class="story-eyebrow">A real Brain workflow</p>
-    <h2 class="story-heading" id="brain-workflow-title">Save the reason.<br><em>Retrieve it later.</em></h2>
-  </div>
-  <div class="story-body">
-    <p class="story-lead">Brain stores long-lived knowledge through a CLI and an MCP server. Here, a decision is saved to a fresh LastDB development node, then read by its type and slug.</p>
-    <div class="workflow-demo" aria-label="Brain save and retrieve example">
-      <p class="workflow-demo__intro">This public sample keeps the launch decision and its rationale together. The commands below are the ones used for the isolated CI recording.</p>
-      <div class="workflow-demo__steps">
-        <details class="workflow-demo__step" open>
-          <summary>1. Save a decision</summary>
-          <div class="workflow-demo__step-body">
-            <p>Brain reads a Markdown record from standard input. The frontmatter names its type, slug, title, and decision metadata.</p>
-            <span class="workflow-demo__label">Command and input</span>
-            <pre class="workflow-demo__code"><code>brain put --json &lt;&lt;'NOTE'
+<article class="workflow-demo" aria-label="Brain save and retrieve example">
+  <p class="workflow-demo__intro">With <a href="https://github.com/EdgeVector/brain#install-and-configure" target="_blank" rel="noopener">LastDB and Brain set up</a>, save a decision and retrieve the same reasoning. This sample was recorded with the real Brain CLI.</p>
+  <div class="workflow-demo__steps">
+    <details class="workflow-demo__step">
+      <summary>1. Save the decision</summary>
+      <div class="workflow-demo__step-body">
+        <p>Brain reads a Markdown record from standard input. Its frontmatter identifies the decision and its title.</p>
+        <span class="workflow-demo__label">Command and sample input</span>
+        <pre class="workflow-demo__code"><code>brain put --json &lt;&lt;'NOTE'
 ---
 type: decision
 slug: launch-notes
@@ -28,21 +21,28 @@ Use a separate database for the launch project.
 
 Why: Teammates can share project notes while personal notes stay private.
 NOTE</code></pre>
-            <!-- Replace this note with the exact successful save response from the CI artifact. -->
-          </div>
-        </details>
-        <details class="workflow-demo__step">
-          <summary>2. Retrieve the same decision</summary>
-          <div class="workflow-demo__step-body">
-            <p>The type and slug identify the saved decision. The field list asks Brain for the title and body.</p>
-            <span class="workflow-demo__label">Command</span>
-            <pre class="workflow-demo__code"><code>brain get launch-notes --type decision --field title,body --json</code></pre>
-            <!-- Replace this note with the exact retrieval result from the CI artifact. -->
-          </div>
-        </details>
+        <span class="workflow-demo__label">Save response excerpt</span>
+        <pre class="workflow-demo__result"><code>{
+  "ok": true,
+  "action": "created",
+  "type": "decision",
+  "slug": "launch-notes",
+  "created": true
+}</code></pre>
       </div>
-      <p class="workflow-demo__source">Recording status: pending. Brain source: <code>f858a42f374e58925324f9f0dd7c82dda595dd94</code>.</p>
-    </div>
-    <div class="story-links"><a class="text-link" href="https://github.com/EdgeVector/brain" target="_blank" rel="noopener">Read Brain source</a><a class="text-link" href="https://github.com/EdgeVector/edgevector-website/actions/runs/47436635603" target="_blank" rel="noopener">Open the CI recording run</a></div>
+    </details>
+    <details class="workflow-demo__step" open>
+      <summary>2. Retrieve the same decision</summary>
+      <div class="workflow-demo__step-body">
+        <p>Ask for the decision body by its type and slug.</p>
+        <span class="workflow-demo__label">Command</span>
+        <pre class="workflow-demo__code"><code>brain get launch-notes --type decision --field body</code></pre>
+        <span class="workflow-demo__label">Retrieved result</span>
+        <pre class="workflow-demo__result"><code>Use a separate database for the launch project.
+
+Why: Teammates can share project notes while personal notes stay private.</code></pre>
+      </div>
+    </details>
   </div>
-</section>
+  <p class="workflow-demo__source">Sample data · Brain 1.0.0 from <a href="https://github.com/EdgeVector/brain/commit/f858a42f374e58925324f9f0dd7c82dda595dd94" target="_blank" rel="noopener">f858a42</a> · LastDB 0.1.0-nightly.20261204.gef072fac7 · Recorded 2026-12-04 on a generated development node · <a href="https://github.com/EdgeVector/edgevector-website/actions/runs/47436982037" target="_blank" rel="noopener">CI recording</a></p>
+</article>

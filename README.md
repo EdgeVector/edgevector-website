@@ -44,3 +44,25 @@ Public routes are `/`, `/purpose`, `/projects`, and `/involved`. Vercel serves
 extensionless HTML and the custom 404 page. Old `/about` and `/technology`
 bookmarks redirect to the corresponding new pages. The old internal area,
 document viewers, PDFs, and video library are retired and return 404.
+
+## Brain workflow recording
+
+The homepage walkthrough shows public sample data saved and retrieved by the
+actual Brain CLI on an isolated LastDB development node. Its recording link
+names the run and source version; it does not connect visitors to a live node.
+
+To record the same workflow again in CI:
+
+```bash
+gh workflow run ci-required.yml -R EdgeVector/edgevector-website \
+  --ref main -f record_brain_demo=true
+```
+
+The optional `record-brain-demo` job uses the pinned Brain source in the
+workflow and a verified LastDB nightly on a fresh Apple Silicon runner. It
+records ordinary save/read operations, versions and provenance under the
+runner's temporary directory, then stops and deletes its owned node. The CI
+summary links the recording artifact, checksum and seven-day retention. Raw
+captures stay outside Git. Review the real output before updating the curated
+homepage demonstration. This job is manual-only; normal website build and
+merge gates remain unchanged.

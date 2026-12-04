@@ -20,15 +20,13 @@
   background: color-mix(in srgb, var(--story-ink) 4%, transparent);
 }
 .workflow-demo__step summary {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
   min-height: 58px;
   padding: 15px 18px;
   cursor: pointer;
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .workflow-demo__step summary::marker {
   color: var(--lime);
@@ -65,7 +63,7 @@
   border: 1px solid var(--story-line);
   background: color-mix(in srgb, var(--story-bg) 82%, #000);
   color: var(--story-ink);
-  font: .9375rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 1rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 2;
@@ -76,13 +74,15 @@
   border-left: 3px solid var(--lime);
   background: color-mix(in srgb, var(--story-ink) 6%, transparent);
   color: var(--story-ink);
-  font: .9375rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 1rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .workflow-demo__source {
   margin-top: 18px !important;
   font-size: .9375rem !important;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 .workflow-demo__source a {
   text-underline-offset: 4px;
@@ -101,6 +101,6 @@
   .workflow-demo__code,
   .workflow-demo__result {
     padding: 12px;
-    font-size: .875rem;
+    font-size: .9375rem;
   }
 }
