@@ -19,7 +19,9 @@
     : /\/projects(?:\.html)?\/?$/i.test(pathname) ? 2
       : /\/(?:get-)?involved(?:\.html)?\/?$/i.test(pathname) ? 4 : 0;
   let routeShape = routeShapeFor(location.pathname);
-  const authoredShape = section => backdrop ? routeShape : Math.max(0, names.indexOf(section?.dataset.metalShape));
+  // The footer changes the palette while retaining the authored closing form.
+  const shapeSection = section => section?.dataset.metalShape === 'closing' ? document.querySelector('main .story-closing') : section;
+  const authoredShape = section => backdrop ? routeShape : Math.max(0, names.indexOf(shapeSection(section)?.dataset.metalShape));
   const weights = new Float64Array(names.length);
   weights[0] = 1;
   const pointer = new Float64Array(2), pointerTarget = new Float64Array(2);
@@ -82,8 +84,9 @@
     stage.dataset.metalActiveShape = names[shape];
     stage.dataset.metalTheme = theme;
     document.body.dataset.metalTheme = theme;
-    if (label) label.textContent = section.dataset.metalLabel || names[shape];
-    if (description) description.textContent = section.dataset.metalDescription || '';
+    const caption = shapeSection(section);
+    if (label) label.textContent = caption?.dataset.metalLabel || names[shape];
+    if (description) description.textContent = caption?.dataset.metalDescription || '';
     if (enabled || reducedStatic || firstSection && !navigationInProgress) setRenderedTarget(shape, reducedStatic || firstSection && !navigationInProgress);
   };
   const measure = () => {
@@ -95,8 +98,13 @@
     let readingLine = innerHeight * 0.45;
     if (!backdrop && innerWidth <= 760 && rect.width > innerWidth * 0.8) readingLine = Math.max(readingLine, rect.bottom + (innerHeight - rect.bottom) * 0.3);
     let selected = null, nearest = Infinity;
+    const atPageEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     for (const section of sections) {
       const bounds = section.getBoundingClientRect();
+      if (atPageEnd && section.dataset.metalShape === 'closing' && bounds.top < innerHeight && bounds.bottom > 0) {
+        selected = section;
+        break;
+      }
       const distance = bounds.top > readingLine ? bounds.top - readingLine : bounds.bottom < readingLine ? readingLine - bounds.bottom : 0;
       if (distance < nearest) { nearest = distance; selected = section; }
     }
