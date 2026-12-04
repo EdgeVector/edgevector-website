@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      record_brain_demo:
+        description: Record the public Brain save-and-retrieve workflow on an isolated node
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-required-${{ github.ref }}
@@ -38,3 +43,67 @@ jobs:
         run: |
           echo "build: $RESULT"
           test "$RESULT" = "success"
+
+  record-brain-demo:
+    name: record-brain-demo
+    if: github.event_name == 'workflow_dispatch' && inputs.record_brain_demo
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      BRAIN_SOURCE_SHA: f858a42f374e58925324f9f0dd7c82dda595dd94
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.10"
+      - uses: EdgeVector/.github/lastdb-node@4f80ca8c3d0af6da9403b8a8743d8eaa94de2267
+        with:
+          start: "false"
+      - name: Prepare owned recording directory and exact Brain source
+        run: |
+          recording_root="$RUNNER_TEMP/ev-brain-workflow"
+          mkdir -m 700 "$recording_root"
+          echo "DEMO_ROOT=$recording_root" >> "$GITHUB_ENV"
+          git clone --quiet https://github.com/EdgeVector/brain.git "$recording_root/brain"
+          git -C "$recording_root/brain" checkout --quiet --detach "$BRAIN_SOURCE_SHA"
+      - name: Start an isolated development node
+        working-directory: ${{ env.DEMO_ROOT }}
+        run: lastdb dev up --json
+      - name: Install and prepare the exact Brain app on the isolated node
+        working-directory: ${{ env.DEMO_ROOT }}
+        run: |
+          lastdb dev install owner "$DEMO_ROOT/brain"
+          lastdb dev exec --as-app brain owner -- bash "$DEMO_ROOT/brain/scripts/run-manifest-steps.sh" prepare "$DEMO_ROOT/brain"
+          lastdb dev exec --as-app brain owner -- "$DEMO_ROOT/brain/bin/registry-brain" init
+      - name: Record the real save and retrieve commands
+        working-directory: ${{ env.DEMO_ROOT }}
+        env:
+          RECORDER: ${{ github.workspace }}/scripts/record-brain-workflow.py
+        run: |
+          lastdb dev exec --as-app brain owner -- python3 "$RECORDER" record             --brain "$DEMO_ROOT/brain/bin/registry-brain"             --brain-source "$BRAIN_SOURCE_SHA" --output "$DEMO_ROOT/capture"
+      - name: Stop and remove the owned development session
+        id: node_cleanup
+        if: always()
+        working-directory: ${{ env.DEMO_ROOT }}
+        run: lastdb dev down --delete
+      - name: Retain the sample recording outside Git
+        id: recording
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brain-workflow-${{ github.run_id }}
+          path: ${{ env.DEMO_ROOT }}/capture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Link the recording and its checksum
+        if: steps.recording.outcome == 'success'
+        env:
+          RECORDING_URL: ${{ steps.recording.outputs.artifact-url }}
+          RECORDING_SHA: ${{ steps.recording.outputs.artifact-digest }}
+        run: |
+          printf '\n[Download recording](%s)\n\nSHA-256: %s\n\nRetention: 7 days after upload.\n' "$RECORDING_URL" "$RECORDING_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove owned temporary source and recording files
+        if: always() && steps.node_cleanup.outcome == 'success' && steps.recording.outcome == 'success'
+        run: python3 scripts/record-brain-workflow.py cleanup --root "$DEMO_ROOT"

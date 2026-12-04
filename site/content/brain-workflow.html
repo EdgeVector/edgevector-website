@@ -1,0 +1,48 @@
+<article class="workflow-demo" aria-label="Brain save and retrieve example">
+  <p class="workflow-demo__intro">With <a href="https://github.com/EdgeVector/brain#install-and-configure" target="_blank" rel="noopener">LastDB and Brain set up</a>, save a decision and retrieve the same reasoning. This sample was recorded with the real Brain CLI.</p>
+  <div class="workflow-demo__steps">
+    <details class="workflow-demo__step">
+      <summary>1. Save the decision</summary>
+      <div class="workflow-demo__step-body">
+        <p>Brain reads a Markdown record from standard input. Its frontmatter identifies the decision and its title.</p>
+        <span class="workflow-demo__label">Command and sample input</span>
+        <pre class="workflow-demo__code"><code>brain put --json &lt;&lt;'NOTE'
+---
+type: decision
+slug: launch-notes
+title: Keep launch notes with the team
+status: go
+program: sample-launch
+gate_slug: ""
+decided_by: Demo team
+decided_on: "2026-12-04"
+---
+Use a separate database for the launch project.
+
+Why: Teammates can share project notes while personal notes stay private.
+NOTE</code></pre>
+        <span class="workflow-demo__label">Save response excerpt</span>
+        <pre class="workflow-demo__result"><code>{
+  "ok": true,
+  "action": "created",
+  "type": "decision",
+  "slug": "launch-notes",
+  "created": true
+}</code></pre>
+      </div>
+    </details>
+    <details class="workflow-demo__step" open>
+      <summary>2. Retrieve the same decision</summary>
+      <div class="workflow-demo__step-body">
+        <p>Ask for the decision body by its type and slug.</p>
+        <span class="workflow-demo__label">Command</span>
+        <pre class="workflow-demo__code"><code>brain get launch-notes --type decision --field body</code></pre>
+        <span class="workflow-demo__label">Retrieved result</span>
+        <pre class="workflow-demo__result"><code>Use a separate database for the launch project.
+
+Why: Teammates can share project notes while personal notes stay private.</code></pre>
+      </div>
+    </details>
+  </div>
+  <p class="workflow-demo__source">Sample data · Brain 1.0.0 from <a href="https://github.com/EdgeVector/brain/commit/f858a42f374e58925324f9f0dd7c82dda595dd94" target="_blank" rel="noopener">f858a42</a> · LastDB 0.1.0-nightly.20261204.gef072fac7 · Recorded 2026-12-04 on a generated development node · <a href="https://github.com/EdgeVector/edgevector-website/actions/runs/47436982037" target="_blank" rel="noopener">CI recording</a></p>
+</article>
