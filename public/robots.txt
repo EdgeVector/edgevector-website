@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://edgevector.org/sitemap.xml
+Sitemap: https://www.edgevector.org/sitemap.xml

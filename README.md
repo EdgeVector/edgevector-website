@@ -1,36 +1,43 @@
-# EdgeVector Website
+# Edge Vector Foundation
 
-Public EdgeVector product website.
+The public website at https://www.edgevector.org, hosted on Vercel from
+`EdgeVector/edgevector-website`. A merge to `main` deploys production after
+the required GitHub checks.
 
-## Local Development
+## Development
+
+Use the Node version in `.nvmrc`:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Production build:
+The four public pages live in `site/content/`. Their shared layout is in
+`scripts/render-pages.mjs`, which renders ignored `.generated/` HTML before
+Vite starts. Styles and the persistent WebGL sculpture live in `src/marketing/`.
+The sculpture morphs with the visible section, supports pause and reduced
+motion, and provides an SVG fallback when WebGL is unavailable.
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Browser error reporting is enabled when `VITE_SENTRY_DSN` is present at build
-time. Optional build variables:
+Vite bundles the pages and assets into ignored `dist/`. The build includes
+the existing PostHog analytics (respecting Do Not Track) and optional Sentry
+browser error reporting through `src/marketing.js`. Sentry uses
+`VITE_SENTRY_DSN`, with optional `VITE_SENTRY_ENVIRONMENT` and
+`VITE_SENTRY_RELEASE` build variables. No secrets belong in source.
 
-```bash
-VITE_SENTRY_ENVIRONMENT=production
-VITE_SENTRY_RELEASE=edgevector-website@<git-sha>
-```
+## Publication
 
-`npm run build` copies workspace docs into `public/docs` when a sibling
-workspace is present. In isolated CI clones it uses the committed `public/docs`
-contents as-is.
+Pull requests require `ci-required`, which runs `.lastgit/ci.sh` (`npm ci` and
+`npm run build`). The old LastGit and Forgejo copies are frozen. Vercel builds
+the accepted `main` revision and assigns both `edgevector.org` and
+`www.edgevector.org`; the apex redirects to `www`.
 
-## Source Of Truth
-
-This repository is homed on GitHub (`EdgeVector/edgevector-website`). Pull
-requests are gated by the `ci-required` GitHub Actions job, which runs
-`.lastgit/ci.sh` (`npm ci` and `npm run build`). The LastGit and Forgejo copies
-are frozen (moved 2026-09-30).
+Public routes are `/`, `/purpose`, `/projects`, and `/involved`. Vercel serves
+extensionless HTML and the custom 404 page. Old `/about` and `/technology`
+bookmarks redirect to the corresponding new pages. The old internal area,
+document viewers, PDFs, and video library are retired and return 404.
