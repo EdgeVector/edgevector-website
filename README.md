@@ -28,8 +28,9 @@ npm run preview
 ```
 
 Vite bundles the pages and assets into ignored `dist/`. The build includes
-the existing PostHog analytics (respecting Do Not Track) and optional Sentry
-browser error reporting through `src/marketing.js`. Sentry uses
+the existing PostHog analytics (gated to production hosts, proxied via
+`/ingest`, and respecting Do Not Track) and optional Sentry browser error
+reporting through `src/marketing.js`. Sentry uses
 `VITE_SENTRY_DSN`, with optional `VITE_SENTRY_ENVIRONMENT` and
 `VITE_SENTRY_RELEASE` build variables. No secrets belong in source.
 

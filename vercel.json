@@ -8,5 +8,15 @@
     { "source": "/about", "destination": "/purpose", "permanent": true },
     { "source": "/technology", "destination": "/projects", "permanent": true },
     { "source": "/papers", "destination": "/projects", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/ingest/static/:path*",
+      "destination": "https://us-assets.i.posthog.com/static/:path*"
+    },
+    {
+      "source": "/ingest/:path*",
+      "destination": "https://us.i.posthog.com/:path*"
+    }
   ]
 }
