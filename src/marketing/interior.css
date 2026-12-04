@@ -1,0 +1,105 @@
+/* The same story typography over a softly focused, full-bleed liquid surface. */
+.metal-stage { --metal-background-progress:0; }
+.metal-stage.interior-liquid { --metal-background-progress:1; }
+.metal-stage .metal-surface {
+  inset:0;
+  transition:inset 1.2s cubic-bezier(.22,.61,.36,1);
+}
+.metal-stage .metal-surface canvas {
+  filter:blur(calc(var(--metal-background-progress,0) * 2px));
+}
+.metal-stage .metal-fallback {
+  transform:scale(calc(1 + var(--metal-background-progress,0) * 2.4))
+    translate(calc(var(--metal-background-progress,0) * 2%),calc(var(--metal-background-progress,0) * -6%));
+}
+.metal-stage::before {
+  content:''; position:absolute; inset:0; z-index:1; backdrop-filter:blur(20px);
+  mask-image:radial-gradient(ellipse at 52% 44%,transparent 22%,#000 80%);
+  opacity:var(--metal-background-progress,0); pointer-events:none;
+}
+.metal-stage::after {
+  content:''; position:absolute; inset:0; z-index:2;
+  background:color-mix(in srgb,var(--liquid-base,#101215) 60%,transparent);
+  opacity:var(--metal-background-progress,0); pointer-events:none;
+}
+.metal-stage .metal-caption { opacity:calc(1 - var(--metal-background-progress,0)); }
+.interior-liquid .metal-caption { display:none; }
+.metal-story { transition:background-color .9s ease,color .9s ease; }
+.metal-story .site-header { transition:background-color .9s ease,color .9s ease,border-color .9s ease; }
+html:has(.interior-story) { scroll-padding-top:118px; }
+.interior-story {
+  --liquid-a:#18d7b0; --liquid-b:#98cde8; --liquid-base:#101215;
+  --story-bg:var(--liquid-base); --story-ink:#fffaf3;
+  --story-muted:#eef3ed; --story-line:#fffaf338;
+  isolation:isolate; background:var(--liquid-base);
+}
+.page-projects.interior-story { --liquid-a:#5387ff; --liquid-b:#bb76ed; }
+.page-involved.interior-story { --liquid-a:#f16a8e; --liquid-b:#f3ad70; }
+.interior-story .interior-liquid {
+  position:fixed; inset:0; width:100%; height:100%; z-index:0; overflow:hidden; pointer-events:none;
+  margin:0; padding:0; display:block; border:0;
+  background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--liquid-a) 18%,transparent),transparent 60%),
+    radial-gradient(ellipse at 10% 80%,color-mix(in srgb,var(--liquid-b) 12%,transparent),transparent 65%),
+    linear-gradient(125deg,#44494c,#171b1e 40%,#73787a 70%,#262a2d);
+}
+.interior-liquid .metal-surface { position:absolute; inset:-20px; width:auto; max-width:none; margin:0; }
+.interior-liquid .metal-surface canvas {
+  width:100%; height:100%; opacity:0;
+}
+.interior-liquid[data-metal-ready=true] canvas { opacity:1; }
+.interior-story .site-header { background:color-mix(in srgb,var(--liquid-base) 52%,transparent); backdrop-filter:blur(22px); }
+.interior-story .mobile-menu { background:var(--liquid-base); }
+.liquid-toolbar { position:relative; z-index:2; display:flex; justify-content:flex-end; padding:18px var(--gutter) 0; }
+.liquid-motion { color:var(--story-ink); border:1px solid var(--story-line); border-radius:30px; background:transparent; font-size:.875rem; min-height:44px; padding:8px 17px; }
+.liquid-motion:hover { background:#ffffff16; }
+.liquid-motion:disabled { opacity:.7; }
+.interior-story main { padding-top:0; pointer-events:auto; }
+.interior-story .story-section {
+  width:100%; min-height:0; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px;
+  padding:84px max(var(--gutter),calc((100% - 1240px)/2));
+  align-items:start; background:transparent; color:var(--story-ink);
+}
+.interior-story .story-opening { min-height:calc(100svh - 150px); align-items:center; padding-block:90px 130px; }
+.interior-story .story-opening .story-heading { font-size:clamp(64px,7vw,108px); }
+.interior-story .story-heading-group .story-heading { margin-bottom:0; }
+.interior-story .story-body { min-width:0; padding-top:2px; }
+.interior-story .story-body>:last-child { margin-bottom:0; }
+.interior-story .story-section[data-metal-theme=dark] {
+  background:color-mix(in srgb,var(--liquid-base) 28%,transparent);
+}
+.interior-story .story-links .button {
+  background:var(--story-ink); border-color:var(--story-ink); color:var(--liquid-base);
+}
+.interior-story .story-links .button:hover { background:var(--lime); border-color:var(--lime); color:#181b19; }
+.interior-story :is(a,button,summary):focus-visible { outline-color:var(--story-ink); }
+.interior-story .site-footer { width:100%; padding:64px var(--gutter) 26px; }
+.interior-story .footer-top { display:flex; justify-content:space-between; padding-bottom:45px; }
+.interior-story .footer-nav { margin-top:0; grid-template-columns:1fr 1fr; gap:12px 65px; }
+.interior-story .footer-wordmark { font-size:clamp(70px,13.25vw,205px); white-space:nowrap; }
+.interior-story .footer-wordmark span { display:inline; }
+.interior-story .footer-bottom { display:flex; justify-content:space-between; }
+.interior-story .footer-bottom span { display:inline; }
+@media(max-width:1050px) and (min-width:761px) {
+  .interior-story .story-section { gap:42px; padding-block:72px; }
+  .interior-story .story-heading { font-size:clamp(46px,5.4vw,68px); }
+}
+@media(max-width:760px) {
+  html:has(.interior-story) { scroll-padding-top:100px; }
+  .interior-story main { padding-top:0; }
+  .interior-story .story-section { grid-template-columns:1fr; gap:28px; padding:52px var(--gutter) 60px; }
+  .interior-story .story-opening { min-height:0; padding-block:48px 80px; }
+  .interior-story .story-opening .story-heading { font-size:clamp(48px,12.5vw,76px); }
+  .interior-story .story-heading { font-size:clamp(40px,10.8vw,65px); }
+  .interior-story .story-product { font-size:clamp(66px,17vw,90px); }
+  .interior-story .story-body { padding-top:0; }
+  .interior-story .site-footer { width:100%; padding-top:46px; }
+  .interior-story .footer-top { display:block; }
+  .interior-story .footer-nav { margin-top:30px; gap:14px 30px; }
+  .interior-story .footer-wordmark { font-size:14vw; }
+  .interior-story .footer-bottom,.interior-story .footer-bottom span { display:block; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .metal-story,.metal-story .site-header,.metal-stage .metal-surface { transition:none; }
+}
+html[data-motion="off"] :is(.metal-story,.metal-story .site-header,.metal-stage .metal-surface) { transition:none!important; }

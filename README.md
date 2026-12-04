@@ -18,6 +18,9 @@ The four public pages live in `site/content/`. Their shared layout is in
 Vite starts. Styles and the persistent WebGL sculpture live in `src/marketing/`.
 The sculpture morphs with the visible section, supports pause and reduced
 motion, and provides an SVG fallback when WebGL is unavailable.
+Navigation between public pages keeps the same canvas alive: Home zooms into
+the chrome background, and each interior page morphs to its own form. The
+rendered HTML still supports direct links and full page loads.
 
 ```bash
 npm run build
