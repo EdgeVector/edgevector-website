@@ -3,7 +3,8 @@ import { initSentry } from './sentry';
 import './marketing/motion.js';
 import './marketing/site.js';
 import './marketing/scroll-metal.js';
-
+import './marketing/navigation.js';
 initSentry();
 initAnalytics();
 capturePageview();
+addEventListener('evf-page-change', capturePageview);
