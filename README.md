@@ -1,4 +1,4 @@
-# Edge Vector Foundation
+# Edge Vector
 
 The public website at https://www.edgevector.org, hosted on Vercel from
 `EdgeVector/edgevector-website`. A merge to `main` deploys production after
