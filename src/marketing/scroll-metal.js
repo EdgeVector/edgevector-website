@@ -9,7 +9,7 @@
   let fallback = stage.querySelector('[data-metal-fallback]');
   let sections = Array.from(document.querySelectorAll('[data-metal-shape]')).filter(el => el !== stage && el !== canvas);
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const names = ['knot', 'ring', 'orbit', 'weave', 'bloom'];
+  const names = ['knot', 'ring', 'orbit', 'weave', 'bloom', 'coil'];
   const lightA = new Float32Array(3), lightB = new Float32Array(3);
   const targetLightA = new Float32Array(3), targetLightB = new Float32Array(3);
   const tilt = new Float64Array(3), targetTilt = new Float64Array(3);
@@ -20,7 +20,8 @@
       : /\/(?:get-)?involved(?:\.html)?\/?$/i.test(pathname) ? 4 : 0;
   let routeShape = routeShapeFor(location.pathname);
   const authoredShape = section => backdrop ? routeShape : Math.max(0, names.indexOf(section?.dataset.metalShape));
-  const weights = new Float64Array([1,0,0,0,0]);
+  const weights = new Float64Array(names.length);
+  weights[0] = 1;
   const pointer = new Float64Array(2), pointerTarget = new Float64Array(2);
   let enabled = typeof window.evfMotionEnabled === 'boolean' ? window.evfMotionEnabled : !preference.matches;
   let reducedStatic = preference.matches && !enabled;
@@ -286,7 +287,7 @@
     const positions = new Float32Array(vertexCount * 3), normals = new Float32Array(vertexCount * 3);
     const indices = new Uint16Array(segments * sides * 6);
     const radialCos = new Float64Array(sides + 1), radialSin = new Float64Array(sides + 1);
-    const parameters = new Float64Array(sampleCount), forms = new Float64Array(5 * sampleCount * 3), deformations = new Float64Array(5 * sampleCount * 3);
+    const parameters = new Float64Array(sampleCount), forms = new Float64Array(names.length * sampleCount * 3), deformations = new Float64Array(names.length * sampleCount * 3);
     let cursor = 0;
     for (let i=0;i<segments;i++) for(let j=0;j<sides;j++) { const a=i*(sides+1)+j,b=a+sides+1; indices.set([a,a+1,b,a+1,b+1,b],cursor);cursor+=6; }
     for(let j=0;j<=sides;j++){const a=j/sides*Math.PI*2;radialCos[j]=Math.cos(a);radialSin[j]=Math.sin(a);}
@@ -295,9 +296,9 @@
       parameters[s]=t;
       const c=Math.cos(t),sn=Math.sin(t),c2=Math.cos(t*2),s2=Math.sin(t*2),c3=Math.cos(t*3),s3=Math.sin(t*3);
       const petal=1.4+0.45*Math.cos(t*5);
-      const points=[[(1.48+0.55*c3)*c2,(1.48+0.55*c3)*s2,0.82*s3],[1.65*c,1.65*sn,0.10*s2],[1.92*c,1.02*sn,0.82*s2],[1.75*c,1.25*s2,0.75*s3],[petal*c,petal*sn,0.30*Math.sin(t*5)]];
-      const drift=[[c2,s2,0],[c*0.45,sn*0.45,0],[c*0.5,sn*0.5,0],[c*0.35,s2*0.35,s3*0.2],[c*0.5,sn*0.5,0]];
-      for(let shape=0;shape<5;shape++){const at=(shape*sampleCount+s)*3;forms.set(points[shape],at);deformations.set(drift[shape],at);}
+      const points=[[(1.48+0.55*c3)*c2,(1.48+0.55*c3)*s2,0.82*s3],[1.65*c,1.65*sn,0.10*s2],[1.92*c,1.02*sn,0.82*s2],[1.75*c,1.25*s2,0.75*s3],[petal*c,petal*sn,0.30*Math.sin(t*5)],[(1.3+0.5*c)*c3,(1.3+0.5*c)*s3,0.9*sn]];
+      const drift=[[c2,s2,0],[c*0.45,sn*0.45,0],[c*0.5,sn*0.5,0],[c*0.35,s2*0.35,s3*0.2],[c*0.5,sn*0.5,0],[c3*0.3,s3*0.3,sn*0.2]];
+      for(let shape=0;shape<names.length;shape++){const at=(shape*sampleCount+s)*3;forms.set(points[shape],at);deformations.set(drift[shape],at);}
     }
     const positionBuffer=gl.createBuffer(),normalBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer();
     const bind=(buffer,name,data)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);const at=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,3,gl.FLOAT,false,0,0);};
@@ -308,7 +309,7 @@
     const center=(sample,out)=>{
       out.fill(0);
       const drift=Math.sin(parameters[sample]*5+time*0.43)*0.048;
-      for(let shape=0;shape<5;shape++){const w=weights[shape];if(w<1e-8)continue;const at=(shape*sampleCount+sample)*3;out[0]+=w*(forms[at]+drift*deformations[at]);out[1]+=w*(forms[at+1]+drift*deformations[at+1]);out[2]+=w*(forms[at+2]+drift*deformations[at+2]);}
+      for(let shape=0;shape<names.length;shape++){const w=weights[shape];if(w<1e-8)continue;const at=(shape*sampleCount+sample)*3;out[0]+=w*(forms[at]+drift*deformations[at]);out[1]+=w*(forms[at+1]+drift*deformations[at+1]);out[2]+=w*(forms[at+2]+drift*deformations[at+2]);}
     };
     const updateGeometry=()=>{
       let offset=0;
