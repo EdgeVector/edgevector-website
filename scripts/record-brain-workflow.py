@@ -2,7 +2,6 @@
 """Record the public Brain walkthrough on an owned CI development node."""
 import argparse
 from datetime import datetime, timezone
-import json
 import os
 from pathlib import Path
 import shutil
@@ -34,7 +33,7 @@ def record(args):
         ('lastdb-version', ['lastdb', '--version'], None),
         ('save', [str(binary), 'put', '--json'], SAMPLE),
         ('retrieve', [str(binary), 'get', 'launch-notes', '--type', 'decision',
-                      '--field', 'title,body', '--json'], None),
+                      '--field', 'body'], None),
     ]
     for label, command, data in operations:
         result = subprocess.run(command, input=data, text=True, capture_output=True,
@@ -49,9 +48,8 @@ def record(args):
         f'Recorded: {datetime.now(timezone.utc).isoformat()}\n'
         f'Run: https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}\n')
     # Read only the public sample fields; never retain app configuration or credentials.
-    value = json.loads((output / 'retrieve.stdout').read_text())
     print('Recorded Brain save and retrieve operations; public sample result:')
-    print(json.dumps(value, ensure_ascii=False, indent=2))
+    print((output / 'retrieve.stdout').read_text())
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a') as stream:

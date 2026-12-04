@@ -103,7 +103,7 @@ jobs:
           RECORDING_URL: ${{ steps.recording.outputs.artifact-url }}
           RECORDING_SHA: ${{ steps.recording.outputs.artifact-digest }}
         run: |
-          printf '\n[Download recording](%s)\n\nSHA-256: `%s`\n\nRetention: 7 days after upload.\n' "$RECORDING_URL" "$RECORDING_SHA" >> "$GITHUB_STEP_SUMMARY"
+          printf '\n[Download recording](%s)\n\nSHA-256: %s\n\nRetention: 7 days after upload.\n' "$RECORDING_URL" "$RECORDING_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Remove owned temporary source and recording files
         if: always() && steps.node_cleanup.outcome == 'success' && steps.recording.outcome == 'success'
         run: python3 scripts/record-brain-workflow.py cleanup --root "$DEMO_ROOT"
