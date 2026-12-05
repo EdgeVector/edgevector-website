@@ -1,7 +1,7 @@
 // PostHog analytics for the Edge Vector public website (www.edgevector.org).
 //
 // Shares PostHog project 310814 (US Cloud, write-only project token) with
-// thelastdb.com so cross-site journeys stitch into one funnel. Requests proxy
+// lastdb.io so cross-site journeys stitch into one funnel. Requests proxy
 // through the site's first-party `/ingest` Vercel rewrite by default
 // (overridable via VITE_POSTHOG_HOST) while honoring browser Do-Not-Track.
 import posthog from 'posthog-js';
@@ -11,7 +11,7 @@ const POSTHOG_KEY =
 const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || '/ingest';
 const POSTHOG_UI_HOST = 'https://us.posthog.com';
 const PROD_HOSTS = new Set(['www.edgevector.org', 'edgevector.org']);
-const LASTDB_HOSTS = new Set(['thelastdb.com', 'www.thelastdb.com']);
+const LASTDB_HOSTS = new Set(['lastdb.io', 'www.lastdb.io']);
 
 let initialized = false;
 let sectionObserver = null;
@@ -138,7 +138,7 @@ export function capture(event, props) {
   posthog.capture(event, props);
 }
 
-// Conversion click on an outbound link / CTA (thelastdb.com, GitHub, contact,
+// Conversion click on an outbound link / CTA (lastdb.io, GitHub, contact,
 // downloads). `target` is the clean destination href, `page` the current path.
 export function captureOutboundClick({ target, page, section, ctaLabel, linkKind }) {
   capture('outbound_click', {
@@ -177,7 +177,7 @@ function isOutbound(anchor) {
   return false;
 }
 
-// Decorate cross-site clicks to thelastdb.com with UTM attribution and the
+// Decorate cross-site clicks to lastdb.io with UTM attribution and the
 // anonymous PostHog distinct/session IDs so funnels stitch across domains.
 // Restores the clean original href on the next tick.
 function decorateLastdbHandoff(anchor, rawHref, url, page, section) {
